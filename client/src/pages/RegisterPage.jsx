@@ -80,7 +80,7 @@ export default function RegisterPage() {
   return (
     <AuthSplitLayout
       title="Create an account"
-      subtitle="New accounts remain pending until approved by your HOD or Super Admin."
+      subtitle="New accounts stay pending until approved by your HOD or Super Admin."
     >
       <div className="mb-4 space-y-2">
         <AlertBanner type="error" message={error} />
@@ -154,7 +154,7 @@ export default function RegisterPage() {
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="rounded-lg p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+              className="rounded-lg p-1 text-secondary transition hover:text-primary"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -173,9 +173,12 @@ export default function RegisterPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-6 text-center text-sm text-secondary">
         Already approved?{' '}
-        <Link to="/login" className="font-semibold dept-text hover:underline">
+        <Link
+          to="/login"
+          className="font-semibold text-[#4F46E5] hover:underline dark:text-[#22D3EE]"
+        >
           Sign in
         </Link>
       </p>

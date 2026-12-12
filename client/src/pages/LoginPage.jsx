@@ -74,7 +74,7 @@ export default function LoginPage() {
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="rounded-lg p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+              className="rounded-lg p-1 text-secondary transition hover:text-primary"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -87,9 +87,12 @@ export default function LoginPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-6 text-center text-sm text-secondary">
         Need an account?{' '}
-        <Link to="/register" className="font-semibold dept-text hover:underline">
+        <Link
+          to="/register"
+          className="font-semibold text-[#4F46E5] hover:underline dark:text-[#22D3EE]"
+        >
           Register for approval
         </Link>
       </p>

@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { downloadNoteFile, fetchNoteById, fetchNotePreviewBlob } from '../api/notesApi';
 import { useToast } from '../context/ToastContext';
-import FileTypeIcon from '../components/notes/FileTypeIcon';
+import FileTypeTile from '../components/notes/FileTypeTile';
 import VisibilityBadge from '../components/notes/VisibilityBadge';
 import AlertBanner from '../components/ui/AlertBanner';
 import Avatar from '../components/ui/Avatar';
@@ -107,10 +107,10 @@ export default function NoteDetailPage() {
     return (
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <Skeleton className="h-[620px] w-full rounded-2xl" />
+          <Skeleton className="h-[640px] w-full rounded-2xl" />
         </div>
         <div className="lg:col-span-5">
-          <Skeleton className="h-96 w-full rounded-2xl" />
+          <Skeleton className="h-[420px] w-full rounded-2xl" />
         </div>
       </div>
     );
@@ -121,7 +121,7 @@ export default function NoteDetailPage() {
       <div className="space-y-4">
         <Link
           to="/browse"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-secondary hover:text-primary"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to notes
@@ -136,7 +136,7 @@ export default function NoteDetailPage() {
       <div className="flex items-center justify-between gap-4">
         <Link
           to="/browse"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary transition hover:text-[#4F46E5] dark:hover:text-[#22D3EE]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Browse Notes
@@ -144,8 +144,8 @@ export default function NoteDetailPage() {
       </div>
 
       {note.flaggedForReview && (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+        <div className="flex items-start gap-3 rounded-2xl border border-[#F59E0B]/40 bg-[#F59E0B]/15 p-4 text-sm text-[#B45309] dark:text-[#FCD34D]">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#F59E0B]" />
           <div>
             <p className="font-semibold">Flagged for Administrator Review</p>
             <p className="mt-0.5 text-xs">
@@ -156,22 +156,23 @@ export default function NoteDetailPage() {
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Preview Column */}
-        <Card className="lg:col-span-7 overflow-hidden">
+        {/* Large Preview Panel */}
+        <Card className="overflow-hidden lg:col-span-7">
           <CardHeader
+            accent
             title="Secure Document Preview"
             subtitle="Streamed via authenticated permission check"
-            action={<FileTypeIcon extension={note.file.extension} />}
+            action={<FileTypeTile extension={note.file.extension} />}
           />
           <CardContent className="p-4">
             {note.file.canPreviewInBrowser ? (
               previewLoading ? (
-                <Skeleton className="h-[640px] w-full rounded-xl" />
+                <Skeleton className="h-[660px] w-full rounded-xl" />
               ) : previewUrl ? (
                 <iframe
                   src={previewUrl}
                   title={`Preview of ${note.title}`}
-                  className="h-[640px] w-full rounded-xl border border-slate-200 bg-white dark:border-slate-800"
+                  className="h-[660px] w-full rounded-xl border border-subtle bg-white"
                 />
               ) : (
                 <AlertBanner
@@ -180,15 +181,15 @@ export default function NoteDetailPage() {
                 />
               )
             ) : (
-              <div className="flex h-80 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/60 px-6 text-center dark:border-slate-700 dark:bg-slate-950/60">
-                <FileText className="h-10 w-10 text-slate-400" />
-                <p className="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-200">
+              <div className="flex h-96 flex-col items-center justify-center rounded-2xl border border-dashed border-subtle bg-page/60 px-6 text-center">
+                <FileText className="h-12 w-12 text-[#22D3EE]" />
+                <p className="mt-4 font-display text-base font-semibold text-primary">
                   In-browser preview is available for PDF files only.
                 </p>
-                <p className="mt-1 max-w-sm text-xs text-slate-500 dark:text-slate-400">
-                  Use the Download button to open this {note.file.extension.toUpperCase()} document securely on your device.
+                <p className="mt-1.5 max-w-sm text-xs text-secondary">
+                  Download this {note.file.extension.toUpperCase()} document securely to open it on your device.
                 </p>
-                <Button onClick={handleDownload} loading={downloading} className="mt-5">
+                <Button onClick={handleDownload} loading={downloading} className="mt-6">
                   <Download className="h-4 w-4" />
                   Download {note.file.extension.toUpperCase()}
                 </Button>
@@ -197,25 +198,33 @@ export default function NoteDetailPage() {
           </CardContent>
         </Card>
 
-        {/* Details Column */}
+        {/* Details Panel */}
         <div className="space-y-5 lg:col-span-5">
           <Card>
+            <CardHeader accent title="Document Details" subtitle="Verified metadata & access rules" />
             <CardContent className="space-y-5">
               <div className="flex flex-wrap items-center gap-2">
                 <VisibilityBadge visibility={note.visibility} />
-                <Badge variant="dept">{note.department?.code}</Badge>
+                <Badge
+                  className="border-0 text-white"
+                  style={{ backgroundColor: note.department?.accentColor || '#6366F1' }}
+                >
+                  {note.department?.code}
+                </Badge>
                 <Badge variant="neutral">Semester {note.semester}</Badge>
               </div>
 
               <div>
-                <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                <h1 className="font-display text-xl font-bold tracking-tight text-primary">
                   {note.title}
                 </h1>
-                <p className="mt-1 text-sm font-medium dept-text">{note.subject}</p>
+                <p className="mt-1 text-sm font-semibold text-[#4F46E5] dark:text-[#22D3EE]">
+                  {note.subject}
+                </p>
               </div>
 
               {note.description && (
-                <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="whitespace-pre-line text-sm leading-relaxed text-secondary">
                   {note.description}
                 </p>
               )}
@@ -225,7 +234,7 @@ export default function NoteDetailPage() {
                   {note.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                      className="rounded-lg border border-subtle bg-page/60 px-2.5 py-1 text-xs font-medium text-secondary"
                     >
                       #{tag}
                     </span>
@@ -233,41 +242,39 @@ export default function NoteDetailPage() {
                 </div>
               )}
 
-              <div className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/50">
+              <div className="flex items-center gap-3 rounded-xl border border-subtle bg-page/50 p-3.5">
                 <Avatar name={note.owner?.name || 'User'} size="md" />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                  <p className="truncate text-sm font-semibold text-primary">
                     {note.owner?.name || 'Unknown'}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-secondary">
                     {note.owner?.department?.code || note.department?.code} Department
                   </p>
                 </div>
               </div>
 
-              <dl className="grid grid-cols-2 gap-3 rounded-xl border border-slate-100 p-3.5 text-xs dark:border-slate-800">
+              <dl className="grid grid-cols-2 gap-3 rounded-xl border border-subtle bg-page/40 p-3.5 text-xs">
                 <div>
-                  <dt className="text-slate-500 dark:text-slate-400">Original File</dt>
-                  <dd className="mt-0.5 truncate font-semibold text-slate-900 dark:text-white">
+                  <dt className="text-secondary">Original File</dt>
+                  <dd className="mt-0.5 truncate font-semibold text-primary">
                     {note.file.originalName}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500 dark:text-slate-400">File Size</dt>
-                  <dd className="mt-0.5 font-semibold text-slate-900 dark:text-white">
+                  <dt className="text-secondary">File Size</dt>
+                  <dd className="mt-0.5 font-semibold text-primary">
                     {(note.file.sizeBytes / 1024).toFixed(1)} KB
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500 dark:text-slate-400">Downloads</dt>
-                  <dd className="mt-0.5 font-semibold text-slate-900 dark:text-white">
-                    {note.downloadCount}
-                  </dd>
+                  <dt className="text-secondary">Downloads</dt>
+                  <dd className="mt-0.5 font-semibold text-primary">{note.downloadCount}</dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500 dark:text-slate-400">Version</dt>
-                  <dd className="mt-0.5 inline-flex items-center gap-1 font-semibold text-slate-900 dark:text-white">
-                    <Layers className="h-3 w-3" />v{note.currentVersion || 1}
+                  <dt className="text-secondary">Version</dt>
+                  <dd className="mt-0.5 inline-flex items-center gap-1 font-semibold text-primary">
+                    <Layers className="h-3 w-3 text-[#22D3EE]" />v{note.currentVersion || 1}
                   </dd>
                 </div>
               </dl>
@@ -278,7 +285,7 @@ export default function NoteDetailPage() {
                   {downloading ? 'Downloading...' : 'Download File'}
                 </Button>
                 <Button variant="secondary" onClick={() => setReportOpen(true)} size="lg">
-                  <Flag className="h-4 w-4" />
+                  <Flag className="h-4 w-4 text-[#EF4444]" />
                   Report
                 </Button>
               </div>

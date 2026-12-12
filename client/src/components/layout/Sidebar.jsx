@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import Avatar from '../ui/Avatar';
 
 export default function Sidebar({ mobileOpen, onClose }) {
   const { user } = useAuth();
@@ -32,17 +33,17 @@ export default function Sidebar({ mobileOpen, onClose }) {
   ];
 
   const navContent = (
-    <div className="flex h-full flex-col">
-      <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5 dark:border-slate-800">
-        <NavLink to="/dashboard" onClick={onClose} className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl dept-bg text-white shadow-sm">
+    <div className="flex h-full flex-col bg-[#0D1428]/95 text-[#F1F5F9] backdrop-blur-xl">
+      <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
+        <NavLink to="/dashboard" onClick={onClose} className="flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl brand-gradient text-white shadow-glow">
             <BookOpen className="h-4 w-4" />
           </span>
           <div>
-            <span className="block text-base font-bold tracking-tight text-slate-900 dark:text-white">
+            <span className="block font-display text-base font-bold tracking-tight text-white">
               DeptNotes
             </span>
-            <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <span className="block text-[11px] font-medium text-[#AAB4CC]">
               Academic Vault
             </span>
           </div>
@@ -52,13 +53,13 @@ export default function Sidebar({ mobileOpen, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close navigation menu"
-          className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 lg:hidden dark:text-slate-400 dark:hover:bg-slate-800"
+          className="rounded-lg p-1.5 text-[#AAB4CC] hover:bg-white/10 hover:text-white lg:hidden"
         >
           <X className="h-5 w-5" />
         </button>
       </div>
 
-      <nav className="flex-1 space-y-1 px-3 py-5" aria-label="Sidebar navigation">
+      <nav className="flex-1 space-y-1.5 px-3 py-5" aria-label="Sidebar navigation">
         {links.map((item) => {
           const Icon = item.icon;
           return (
@@ -67,10 +68,10 @@ export default function Sidebar({ mobileOpen, onClose }) {
               to={item.to}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
+                `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-150 ${
                   isActive
-                    ? 'dept-bg text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                    ? 'brand-gradient text-white shadow-glow'
+                    : 'text-[#AAB4CC] hover:bg-[#1A2447] hover:text-white'
                 }`
               }
             >
@@ -81,30 +82,36 @@ export default function Sidebar({ mobileOpen, onClose }) {
         })}
       </nav>
 
-      <div className="border-t border-slate-200 p-4 dark:border-slate-800">
-        <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/70">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Department Accent
-          </p>
-          <div className="mt-1.5 flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full dept-bg" />
-            <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
-              {user?.department?.code || 'DEPT'} · {user?.department?.name || 'Department'}
-            </span>
+      {user && (
+        <div className="border-t border-white/10 p-4">
+          <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#121A33]/90 p-3">
+            <Avatar name={user.name} size="sm" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xs font-semibold text-white">{user.name}</p>
+              <div className="mt-0.5 flex items-center gap-1.5">
+                <span
+                  className="inline-block h-2 w-2 rounded-full"
+                  style={{ backgroundColor: user.department?.accentColor || '#22D3EE' }}
+                />
+                <span className="truncate text-[11px] font-medium text-[#AAB4CC]">
+                  {user.department?.code} · {user.role.replace('_', ' ').toUpperCase()}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 
   return (
     <>
-      {/* Desktop persistent left sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:block">
+      {/* Desktop persistent dark glass sidebar */}
+      <aside className="hidden w-64 shrink-0 border-r border-white/10 bg-[#0D1428] lg:block">
         <div className="sticky top-0 h-screen">{navContent}</div>
       </aside>
 
-      {/* Mobile slide-over drawer */}
+      {/* Mobile slide-in drawer */}
       {mobileOpen && (
         <div
           className="fixed inset-0 z-40 flex lg:hidden"
@@ -113,11 +120,11 @@ export default function Sidebar({ mobileOpen, onClose }) {
           aria-label="Mobile navigation"
         >
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#050814]/75 backdrop-blur-sm"
             onClick={onClose}
             aria-hidden="true"
           />
-          <aside className="relative z-50 flex w-72 max-w-[85vw] flex-col bg-white shadow-2xl dark:bg-slate-900">
+          <aside className="relative z-50 flex w-72 max-w-[85vw] flex-col border-r border-white/10 shadow-2xl">
             {navContent}
           </aside>
         </div>

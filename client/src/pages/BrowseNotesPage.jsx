@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { fetchDepartments } from '../api/departmentsApi';
 import { fetchNotes } from '../api/notesApi';
-import FileTypeIcon from '../components/notes/FileTypeIcon';
+import FileTypeTile from '../components/notes/FileTypeTile';
 import VisibilityBadge from '../components/notes/VisibilityBadge';
 import AlertBanner from '../components/ui/AlertBanner';
 import Badge from '../components/ui/Badge';
@@ -107,24 +107,24 @@ export default function BrowseNotesPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-primary sm:text-3xl">
             Browse Study Notes
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Showing only documents your account is authorized to access.
+          <p className="mt-1 text-sm text-secondary">
+            Showing only documents your account is permitted to access.
           </p>
         </div>
 
         <Link
           to="/upload"
-          className="inline-flex items-center justify-center gap-2 rounded-xl dept-bg px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+          className="inline-flex items-center justify-center gap-2 rounded-xl brand-gradient px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition duration-150 hover:brightness-110 active:scale-[0.98]"
         >
           <Upload className="h-4 w-4" />
           Upload Note
         </Link>
       </div>
 
-      {/* Search & Filters */}
+      {/* Search & Filter Controls */}
       <Card>
         <CardContent className="p-4 sm:p-5">
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-6">
@@ -133,7 +133,7 @@ export default function BrowseNotesPage() {
                 Search notes
               </label>
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-secondary" />
                 <Input
                   id="notes-search"
                   type="search"
@@ -200,16 +200,16 @@ export default function BrowseNotesPage() {
             </Select>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-secondary">
             <span>
-              Showing <strong className="text-slate-700 dark:text-slate-200">{filteredNotes.length}</strong>{' '}
+              Showing <strong className="text-primary">{filteredNotes.length}</strong>{' '}
               {filteredNotes.length === 1 ? 'note' : 'notes'}
             </span>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 font-semibold dept-text hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-[#4F46E5] hover:underline dark:text-[#22D3EE]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset filters
@@ -241,7 +241,7 @@ export default function BrowseNotesPage() {
             ) : (
               <Link
                 to="/upload"
-                className="inline-flex items-center gap-2 rounded-xl dept-bg px-4 py-2.5 text-sm font-semibold text-white"
+                className="inline-flex items-center gap-2 rounded-xl brand-gradient px-4 py-2.5 text-sm font-semibold text-white shadow-glow"
               >
                 <Upload className="h-4 w-4" />
                 Upload Note
@@ -256,32 +256,32 @@ export default function BrowseNotesPage() {
               <Link
                 key={note.id}
                 to={`/notes/${note.id}`}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-soft transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+                className="group flex flex-col justify-between rounded-2xl border border-subtle bg-surface p-5 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-[#6366F1]/40 hover:bg-raised/45"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <FileTypeIcon extension={note.file.extension} />
+                    <FileTypeTile extension={note.file.extension} />
                     <VisibilityBadge visibility={note.visibility} />
                   </div>
 
-                  <h2 className="mt-3.5 line-clamp-2 text-base font-bold text-slate-900 group-hover:dept-text dark:text-white">
+                  <h2 className="mt-4 line-clamp-2 font-display text-base font-bold text-primary transition group-hover:text-[#6366F1] dark:group-hover:text-[#22D3EE]">
                     {note.title}
                   </h2>
 
-                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                    <Badge variant="neutral" className="font-medium">
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-secondary">
+                    <Badge
+                      className="border-0 text-white"
+                      style={{ backgroundColor: note.department?.accentColor || '#6366F1' }}
+                    >
                       {note.department?.code}
                     </Badge>
-                    <span>·</span>
-                    <span className="font-medium text-slate-700 dark:text-slate-300">
-                      {note.subject}
-                    </span>
+                    <span className="font-medium text-primary">{note.subject}</span>
                     <span>·</span>
                     <span>Sem {note.semester}</span>
                   </div>
 
                   {note.description && (
-                    <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-secondary">
                       {note.description}
                     </p>
                   )}
@@ -291,7 +291,7 @@ export default function BrowseNotesPage() {
                       {note.tags.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                          className="rounded-lg border border-subtle bg-page/60 px-2 py-0.5 text-[11px] font-medium text-secondary"
                         >
                           #{tag}
                         </span>
@@ -300,10 +300,10 @@ export default function BrowseNotesPage() {
                   )}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                <div className="mt-4 flex items-center justify-between border-t border-subtle pt-3 text-xs text-secondary">
                   <span className="truncate">By {note.owner?.name || 'Unknown'}</span>
-                  <span className="inline-flex shrink-0 items-center gap-1 font-medium">
-                    <Download className="h-3.5 w-3.5" />
+                  <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary">
+                    <Download className="h-3.5 w-3.5 text-[#22D3EE]" />
                     {note.downloadCount}
                   </span>
                 </div>
@@ -313,12 +313,12 @@ export default function BrowseNotesPage() {
 
           {totalPages > 1 && (
             <nav
-              className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900"
+              className="flex items-center justify-between rounded-2xl border border-subtle bg-surface px-4 py-3 shadow-card"
               aria-label="Pagination"
             >
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Page <strong className="text-slate-800 dark:text-slate-200">{page}</strong> of{' '}
-                <strong className="text-slate-800 dark:text-slate-200">{totalPages}</strong>
+              <p className="text-xs text-secondary">
+                Page <strong className="text-primary">{page}</strong> of{' '}
+                <strong className="text-primary">{totalPages}</strong>
               </p>
 
               <div className="flex items-center gap-2">

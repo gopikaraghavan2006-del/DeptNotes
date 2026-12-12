@@ -1,18 +1,15 @@
 import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
 
-const STYLES = {
-  success:
-    'border-emerald-200 bg-white text-slate-900 dark:border-emerald-900/60 dark:bg-slate-900 dark:text-slate-100',
-  error:
-    'border-red-200 bg-white text-slate-900 dark:border-red-900/60 dark:bg-slate-900 dark:text-slate-100',
-  info:
-    'border-slate-200 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100',
+const ICON_STYLES = {
+  success: 'text-[#22C55E]',
+  error: 'text-[#EF4444]',
+  info: 'text-[#22D3EE]',
 };
 
-const ICON_STYLES = {
-  success: 'text-emerald-600 dark:text-emerald-400',
-  error: 'text-red-600 dark:text-red-400',
-  info: 'text-blue-600 dark:text-blue-400',
+const BORDER_STYLES = {
+  success: 'border-[#22C55E]/35',
+  error: 'border-[#EF4444]/35',
+  info: 'border-[#22D3EE]/35',
 };
 
 export default function ToastContainer({ toasts, onDismiss }) {
@@ -30,18 +27,20 @@ export default function ToastContainer({ toasts, onDismiss }) {
           <div
             key={t.id}
             role="status"
-            className={`flex items-start gap-3 rounded-xl border p-4 shadow-lg transition-all ${STYLES[t.type] || STYLES.info}`}
+            className={`flex items-start gap-3 rounded-2xl border bg-surface/95 p-4 text-primary shadow-2xl backdrop-blur-xl transition-all duration-150 ${
+              BORDER_STYLES[t.type] || BORDER_STYLES.info
+            }`}
           >
             <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${ICON_STYLES[t.type] || ICON_STYLES.info}`} />
             <div className="min-w-0 flex-1">
-              {t.title && <p className="text-sm font-semibold">{t.title}</p>}
-              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{t.message}</p>
+              {t.title && <p className="text-sm font-semibold text-primary">{t.title}</p>}
+              <p className="mt-0.5 text-xs text-secondary">{t.message}</p>
             </div>
             <button
               type="button"
               onClick={() => onDismiss(t.id)}
               aria-label="Dismiss notification"
-              className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              className="rounded-lg p-1 text-secondary hover:bg-raised hover:text-primary"
             >
               <X className="h-4 w-4" />
             </button>

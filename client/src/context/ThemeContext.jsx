@@ -12,14 +12,8 @@ function safeReadTheme() {
   } catch {
     // Graceful fallback when browser storage is blocked or unavailable
   }
-  try {
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-  } catch {
-    // Ignore matchMedia issues
-  }
-  return 'light';
+  // Dark-first default
+  return 'dark';
 }
 
 function safeWriteTheme(theme) {

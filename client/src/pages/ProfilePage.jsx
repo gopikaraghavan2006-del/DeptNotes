@@ -44,23 +44,29 @@ export default function ProfilePage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-primary sm:text-3xl">
           Profile &amp; Security
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-sm text-secondary">
           Your personal details are private. Other users only see your name and department.
         </p>
       </div>
 
       <Card>
+        <CardHeader accent title="Account Identity" subtitle="Private profile information" />
         <CardContent className="space-y-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <Avatar name={user.name} size="lg" />
             <div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">{user.name}</h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">{user.email}</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <Badge variant="dept">{user.department?.code}</Badge>
+              <h2 className="font-display text-xl font-bold text-primary">{user.name}</h2>
+              <p className="text-sm text-secondary">{user.email}</p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                <Badge
+                  className="border-0 text-white"
+                  style={{ backgroundColor: user.department?.accentColor || '#6366F1' }}
+                >
+                  {user.department?.code}
+                </Badge>
                 <Badge variant="neutral" className="capitalize">
                   {user.role.replace('_', ' ')}
                 </Badge>
@@ -71,21 +77,21 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <dl className="grid gap-4 rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/40 sm:grid-cols-2">
+          <dl className="grid gap-4 rounded-xl border border-subtle bg-page/50 p-4 sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-secondary">
                 Department
               </dt>
-              <dd className="mt-1 text-sm font-semibold dept-text">
+              <dd className="mt-1 text-sm font-semibold text-primary">
                 {user.department?.code} — {user.department?.name}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-secondary">
                 Privacy Policy
               </dt>
-              <dd className="mt-1 flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-300">
-                <ShieldCheck className="h-4 w-4 text-emerald-500" />
+              <dd className="mt-1 flex items-center gap-1.5 text-sm font-medium text-primary">
+                <ShieldCheck className="h-4 w-4 text-[#22C55E]" />
                 Email &amp; session metadata hidden
               </dd>
             </div>
@@ -95,9 +101,10 @@ export default function ProfilePage() {
 
       <Card>
         <CardHeader
+          accent
           title="Change Password"
           subtitle="Updating your password rotates all active refresh sessions."
-          action={<KeyRound className="h-5 w-5 dept-text" />}
+          action={<KeyRound className="h-5 w-5 text-[#22D3EE]" />}
         />
         <CardContent>
           <div className="mb-4 space-y-2">
@@ -119,7 +126,7 @@ export default function ProfilePage() {
                   type="button"
                   onClick={() => setShowCurrent((prev) => !prev)}
                   aria-label={showCurrent ? 'Hide current password' : 'Show current password'}
-                  className="rounded-lg p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                  className="rounded-lg p-1 text-secondary hover:text-primary"
                 >
                   {showCurrent ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -141,7 +148,7 @@ export default function ProfilePage() {
                   type="button"
                   onClick={() => setShowNew((prev) => !prev)}
                   aria-label={showNew ? 'Hide new password' : 'Show new password'}
-                  className="rounded-lg p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                  className="rounded-lg p-1 text-secondary hover:text-primary"
                 >
                   {showNew ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>

@@ -170,29 +170,28 @@ export default function UploadNotePage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-primary sm:text-3xl">
           Upload Study Note
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Documents are verified by file signature and stored in a private vault.
+        <p className="mt-1 text-sm text-secondary">
+          Files are checked by real magic-byte signatures and stored in a private server vault.
         </p>
       </div>
 
       <Card>
         <CardHeader
+          accent
           title="Document Details & Access Policy"
-          subtitle="Allowed formats: .pdf, .ppt, .pptx, .doc, .docx · Maximum size: 20 MB"
+          subtitle="Allowed formats: .pdf, .ppt, .pptx, .doc, .docx · Max 20 MB"
         />
         <CardContent>
-          <div className="mb-5 flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 dept-text" />
+          <div className="mb-5 flex items-start gap-3 rounded-xl border border-[#22D3EE]/30 bg-[#22D3EE]/10 p-4 text-xs text-primary">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0891B2] dark:text-[#22D3EE]" />
             <div>
-              <p className="font-semibold text-slate-900 dark:text-white">
-                Strict Academic Document Policy
-              </p>
-              <p className="mt-0.5">
-                Only <span className="font-mono font-semibold">.pdf, .ppt, .pptx, .doc, .docx</span> up to{' '}
-                <span className="font-semibold">20 MB</span> are accepted. Photos and image files (including renamed images) are rejected automatically.
+              <p className="font-semibold">Strict Academic Document Policy</p>
+              <p className="mt-0.5 text-secondary">
+                Allowed ONLY: <span className="font-mono font-semibold text-primary">.pdf, .ppt, .pptx, .doc, .docx</span> · Max{' '}
+                <span className="font-semibold text-primary">20 MB</span>. Photos and image files (including renamed images) are automatically rejected.
               </p>
             </div>
           </div>
@@ -202,11 +201,9 @@ export default function UploadNotePage() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Drag & Drop File Zone */}
+            {/* Glowing Drag & Drop Zone */}
             <div>
-              <span className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200">
-                Document File
-              </span>
+              <span className="mb-1.5 block text-sm font-medium text-primary">Document File</span>
               <div
                 role="button"
                 tabIndex={0}
@@ -223,10 +220,10 @@ export default function UploadNotePage() {
                 }}
                 onDragLeave={() => setDragging(false)}
                 onDrop={handleDrop}
-                className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-8 text-center transition ${
+                className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-all duration-200 ${
                   dragging
-                    ? 'border-[var(--dept-accent)] bg-blue-50/60 dark:bg-slate-800'
-                    : 'border-slate-300 bg-slate-50/70 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-950/60 dark:hover:border-slate-600'
+                    ? 'border-[#22D3EE] bg-[#6366F1]/15 shadow-[0_0_28px_-4px_rgba(34,211,238,0.55)]'
+                    : 'border-[#6366F1]/40 bg-page/60 hover:border-[#8B5CF6] hover:bg-raised/60'
                 }`}
               >
                 <input
@@ -237,25 +234,25 @@ export default function UploadNotePage() {
                   onChange={(e) => acceptFile(e.target.files?.[0] || null)}
                   className="sr-only"
                 />
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl dept-bg text-white shadow-sm">
-                  <UploadCloud className="h-6 w-6" />
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl brand-gradient text-white shadow-glow">
+                  <UploadCloud className="h-7 w-7" />
                 </div>
-                <p className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">
-                  Drag &amp; drop your file here, or <span className="dept-text underline">browse</span>
+                <p className="mt-4 font-display text-sm font-semibold text-primary">
+                  Drag &amp; drop your document here, or{' '}
+                  <span className="text-[#4F46E5] underline dark:text-[#22D3EE]">browse files</span>
                 </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  Accepted: .pdf, .ppt, .pptx, .doc, .docx · Max 20 MB · No images
+                <p className="mt-1.5 text-xs text-secondary">
+                  Allowed: <span className="font-mono font-semibold text-primary">.pdf, .ppt, .pptx, .doc, .docx</span> · Max{' '}
+                  <span className="font-semibold text-primary">20 MB</span> · No images
                 </p>
               </div>
 
               {file && (
-                <div className="mt-3 flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-sm dark:border-emerald-900/50 dark:bg-emerald-950/30">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                    <span className="truncate font-medium text-slate-900 dark:text-white">
-                      {file.name}
-                    </span>
-                    <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">
+                <div className="mt-3 flex items-center justify-between rounded-xl border border-[#22C55E]/40 bg-[#22C55E]/10 px-4 py-2.5 text-sm">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#22C55E]" />
+                    <span className="truncate font-medium text-primary">{file.name}</span>
+                    <span className="shrink-0 text-xs text-secondary">
                       ({(file.size / 1024).toFixed(1)} KB)
                     </span>
                   </div>
@@ -266,7 +263,7 @@ export default function UploadNotePage() {
                       if (fileInputRef.current) fileInputRef.current.value = '';
                     }}
                     aria-label="Remove selected file"
-                    className="rounded-lg p-1 text-slate-500 hover:bg-white hover:text-slate-800 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                    className="rounded-lg p-1 text-secondary hover:bg-surface hover:text-primary"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -334,7 +331,7 @@ export default function UploadNotePage() {
 
             {/* Visibility Selector */}
             <fieldset>
-              <legend className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200">
+              <legend className="mb-2 block text-sm font-medium text-primary">
                 Visibility &amp; Access Control
               </legend>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -344,10 +341,10 @@ export default function UploadNotePage() {
                   return (
                     <label
                       key={opt.value}
-                      className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition ${
+                      className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition duration-150 ${
                         active
-                          ? 'border-[var(--dept-accent)] bg-blue-50/40 ring-1 ring-[var(--dept-accent)] dark:bg-slate-800/80'
-                          : 'border-slate-200 hover:border-slate-300 dark:border-slate-700 dark:hover:border-slate-600'
+                          ? 'border-[#6366F1] bg-[#6366F1]/10 ring-1 ring-[#6366F1]'
+                          : 'border-subtle bg-page/40 hover:bg-raised/60'
                       }`}
                     >
                       <input
@@ -356,16 +353,14 @@ export default function UploadNotePage() {
                         value={opt.value}
                         checked={active}
                         onChange={(e) => setForm({ ...form, visibility: e.target.value })}
-                        className="mt-1"
+                        className="mt-1 accent-[#6366F1]"
                       />
                       <div>
-                        <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white">
-                          <Icon className="h-3.5 w-3.5 dept-text" />
+                        <p className="flex items-center gap-1.5 text-sm font-semibold text-primary">
+                          <Icon className="h-3.5 w-3.5 text-[#4F46E5] dark:text-[#22D3EE]" />
                           {opt.label}
                         </p>
-                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                          {opt.description}
-                        </p>
+                        <p className="mt-0.5 text-xs text-secondary">{opt.description}</p>
                       </div>
                     </label>
                   );
@@ -374,21 +369,21 @@ export default function UploadNotePage() {
             </fieldset>
 
             {form.visibility === 'selected_departments' && (
-              <fieldset className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
-                <legend className="px-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <fieldset className="rounded-xl border border-subtle bg-page/40 p-4">
+                <legend className="px-1 text-xs font-semibold text-primary">
                   Choose Allowed Departments
                 </legend>
                 <div className="mt-1 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                   {departments.map((d) => (
                     <label
                       key={d._id}
-                      className="flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-200"
+                      className="flex cursor-pointer items-center gap-2 text-sm text-primary"
                     >
                       <input
                         type="checkbox"
                         checked={form.allowedDepartments.includes(d._id)}
                         onChange={() => toggleDept(d._id)}
-                        className="rounded border-slate-300"
+                        className="rounded accent-[#6366F1]"
                       />
                       <span>{d.code}</span>
                     </label>
@@ -399,13 +394,13 @@ export default function UploadNotePage() {
 
             {submitting && (
               <div className="space-y-1.5" aria-live="polite">
-                <div className="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
-                  <span>{progress < 100 ? 'Uploading document...' : 'Verifying file signature...'}</span>
-                  <span>{progress}%</span>
+                <div className="flex items-center justify-between text-xs font-medium text-secondary">
+                  <span>{progress < 100 ? 'Uploading document...' : 'Verifying magic bytes...'}</span>
+                  <span className="font-mono text-primary">{progress}%</span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-raised">
                   <div
-                    className="h-full rounded-full dept-bg transition-all duration-200"
+                    className="h-full rounded-full brand-gradient transition-all duration-200"
                     style={{ width: `${progress}%` }}
                   />
                 </div>

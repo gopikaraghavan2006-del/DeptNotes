@@ -15,7 +15,7 @@ export default function Avatar({ name, size = 'md', className = '' }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center rounded-full dept-bg font-bold text-white shadow-sm ${
+      className={`inline-flex shrink-0 items-center justify-center rounded-full brand-gradient font-bold text-white shadow-glow ${
         SIZES[size] || SIZES.md
       } ${className}`}
     >

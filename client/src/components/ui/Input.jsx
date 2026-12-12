@@ -1,5 +1,5 @@
 const BASE_FIELD =
-  'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[var(--dept-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--dept-accent)]/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500';
+  'w-full rounded-xl border border-subtle bg-page/70 px-3.5 py-2.5 text-sm text-primary placeholder:text-secondary/60 transition duration-150 focus:border-[#22D3EE] focus:bg-surface focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/30 disabled:cursor-not-allowed disabled:opacity-60';
 
 export function Input({
   id,
@@ -13,10 +13,7 @@ export function Input({
   return (
     <div>
       {label && (
-        <label
-          htmlFor={id}
-          className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200"
-        >
+        <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-primary">
           {label}
         </label>
       )}
@@ -24,7 +21,7 @@ export function Input({
         <input
           id={id}
           className={`${BASE_FIELD} ${rightSlot ? 'pr-10' : ''} ${
-            error ? 'border-red-400 dark:border-red-500' : ''
+            error ? 'border-[#EF4444] focus:border-[#EF4444] focus:ring-[#EF4444]/30' : ''
           } ${className}`}
           aria-invalid={error ? 'true' : undefined}
           {...props}
@@ -33,10 +30,8 @@ export function Input({
           <div className="absolute inset-y-0 right-0 flex items-center pr-2.5">{rightSlot}</div>
         )}
       </div>
-      {error && <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-400">{error}</p>}
-      {!error && helperText && (
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{helperText}</p>
-      )}
+      {error && <p className="mt-1 text-xs font-medium text-[#EF4444]">{error}</p>}
+      {!error && helperText && <p className="mt-1 text-xs text-secondary">{helperText}</p>}
     </div>
   );
 }
@@ -45,23 +40,20 @@ export function Textarea({ id, label, helperText, error, className = '', ...prop
   return (
     <div>
       {label && (
-        <label
-          htmlFor={id}
-          className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200"
-        >
+        <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-primary">
           {label}
         </label>
       )}
       <textarea
         id={id}
-        className={`${BASE_FIELD} ${error ? 'border-red-400 dark:border-red-500' : ''} ${className}`}
+        className={`${BASE_FIELD} ${
+          error ? 'border-[#EF4444] focus:border-[#EF4444] focus:ring-[#EF4444]/30' : ''
+        } ${className}`}
         aria-invalid={error ? 'true' : undefined}
         {...props}
       />
-      {error && <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-400">{error}</p>}
-      {!error && helperText && (
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{helperText}</p>
-      )}
+      {error && <p className="mt-1 text-xs font-medium text-[#EF4444]">{error}</p>}
+      {!error && helperText && <p className="mt-1 text-xs text-secondary">{helperText}</p>}
     </div>
   );
 }
@@ -70,25 +62,22 @@ export function Select({ id, label, helperText, error, children, className = '',
   return (
     <div>
       {label && (
-        <label
-          htmlFor={id}
-          className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200"
-        >
+        <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-primary">
           {label}
         </label>
       )}
       <select
         id={id}
-        className={`${BASE_FIELD} ${error ? 'border-red-400 dark:border-red-500' : ''} ${className}`}
+        className={`${BASE_FIELD} ${
+          error ? 'border-[#EF4444] focus:border-[#EF4444] focus:ring-[#EF4444]/30' : ''
+        } ${className}`}
         aria-invalid={error ? 'true' : undefined}
         {...props}
       >
         {children}
       </select>
-      {error && <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-400">{error}</p>}
-      {!error && helperText && (
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{helperText}</p>
-      )}
+      {error && <p className="mt-1 text-xs font-medium text-[#EF4444]">{error}</p>}
+      {!error && helperText && <p className="mt-1 text-xs text-secondary">{helperText}</p>}
     </div>
   );
 }

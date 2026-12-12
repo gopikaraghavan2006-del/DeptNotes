@@ -32,7 +32,7 @@ export default function AdminPanelPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const [newDept, setNewDept] = useState({ code: '', name: '', accentColor: '#2563EB' });
+  const [newDept, setNewDept] = useState({ code: '', name: '', accentColor: '#6366F1' });
   const [creatingDept, setCreatingDept] = useState(false);
 
   const loadUsers = useCallback(async () => {
@@ -100,7 +100,7 @@ export default function AdminPanelPage() {
     setCreatingDept(true);
     try {
       await createDepartment(newDept);
-      setNewDept({ code: '', name: '', accentColor: '#2563EB' });
+      setNewDept({ code: '', name: '', accentColor: '#6366F1' });
       toast.success('Department created.');
       await loadDepartments();
     } catch (err) {
@@ -129,10 +129,10 @@ export default function AdminPanelPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-primary sm:text-3xl">
             Admin &amp; Moderation Console
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm text-secondary">
             {isSuperAdmin
               ? 'Global user approvals, suspensions, and department settings'
               : `Department administration scoped to ${user.department?.code}`}
@@ -171,10 +171,10 @@ export default function AdminPanelPage() {
                     key={status}
                     type="button"
                     onClick={() => setStatusFilter(status)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold capitalize transition duration-150 ${
                       statusFilter === status
-                        ? 'dept-bg text-white shadow-sm'
-                        : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                        ? 'brand-gradient text-white shadow-glow'
+                        : 'border border-subtle bg-page/60 text-secondary hover:bg-raised hover:text-primary'
                     }`}
                   >
                     {status}
@@ -183,7 +183,7 @@ export default function AdminPanelPage() {
               </div>
 
               <div className="relative w-full sm:w-64">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-secondary" />
                 <Input
                   id="admin-user-search"
                   aria-label="Filter users by name, email, or department"
@@ -191,7 +191,7 @@ export default function AdminPanelPage() {
                   value={userSearch}
                   onChange={(e) => setUserSearch(e.target.value)}
                   placeholder="Search user or dept..."
-                  className="pl-9 py-2 text-xs"
+                  className="py-2 pl-9 text-xs"
                 />
               </div>
             </CardContent>
@@ -207,9 +207,9 @@ export default function AdminPanelPage() {
             />
           ) : (
             <Card className="overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-800">
-                  <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">
+              <div className="max-h-[560px] overflow-auto">
+                <table className="min-w-full divide-y divide-subtle text-sm">
+                  <thead className="sticky top-0 z-10 border-b border-subtle bg-surface/95 text-left text-xs font-semibold uppercase tracking-wider text-secondary backdrop-blur">
                     <tr>
                       <th className="px-5 py-3.5">User</th>
                       <th className="px-5 py-3.5">Department</th>
@@ -218,29 +218,30 @@ export default function AdminPanelPage() {
                       <th className="px-5 py-3.5 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-subtle">
                     {filteredUsers.map((u) => {
                       const isSelf = u._id === user.id;
                       return (
                         <tr
                           key={u._id}
-                          className="transition hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
+                          className="odd:bg-surface even:bg-raised/35 transition hover:bg-raised/70"
                         >
                           <td className="px-5 py-3.5">
                             <div className="flex items-center gap-3">
                               <Avatar name={u.name} size="sm" />
                               <div>
-                                <div className="font-semibold text-slate-900 dark:text-white">
-                                  {u.name}
-                                </div>
-                                <div className="text-xs text-slate-500 dark:text-slate-400">
-                                  {u.email}
-                                </div>
+                                <div className="font-semibold text-primary">{u.name}</div>
+                                <div className="text-xs text-secondary">{u.email}</div>
                               </div>
                             </div>
                           </td>
                           <td className="px-5 py-3.5">
-                            <Badge variant="neutral">{u.department?.code || '—'}</Badge>
+                            <Badge
+                              className="border-0 text-white"
+                              style={{ backgroundColor: u.department?.accentColor || '#6366F1' }}
+                            >
+                              {u.department?.code || '—'}
+                            </Badge>
                           </td>
                           <td className="px-5 py-3.5">
                             {isSuperAdmin && !isSelf && u.role !== 'super_admin' ? (
@@ -248,14 +249,14 @@ export default function AdminPanelPage() {
                                 aria-label={`Role for ${u.name}`}
                                 value={u.role}
                                 onChange={(e) => handleUserAction(u._id, { role: e.target.value })}
-                                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                                className="rounded-lg border border-subtle bg-page px-2.5 py-1 text-xs font-medium text-primary"
                               >
                                 <option value="student">student</option>
                                 <option value="faculty">faculty</option>
                                 <option value="hod">hod</option>
                               </select>
                             ) : (
-                              <span className="capitalize text-slate-700 dark:text-slate-300">
+                              <span className="capitalize text-secondary">
                                 {u.role.replace('_', ' ')}
                               </span>
                             )}
@@ -272,7 +273,7 @@ export default function AdminPanelPage() {
                                   <button
                                     type="button"
                                     onClick={() => handleUserAction(u._id, { status: 'active' })}
-                                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                                    className="inline-flex items-center gap-1 rounded-xl bg-[#22C55E] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-500 active:scale-[0.98]"
                                   >
                                     <Check className="h-3.5 w-3.5" />
                                     Approve
@@ -282,7 +283,7 @@ export default function AdminPanelPage() {
                                   <button
                                     type="button"
                                     onClick={() => handleUserAction(u._id, { status: 'suspended' })}
-                                    className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300 dark:hover:bg-red-950/70"
+                                    className="inline-flex items-center gap-1 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/15 px-3 py-1.5 text-xs font-semibold text-[#DC2626] transition hover:bg-[#EF4444]/25 dark:text-[#FCA5A5] active:scale-[0.98]"
                                   >
                                     <ShieldAlert className="h-3.5 w-3.5" />
                                     Suspend
@@ -305,7 +306,7 @@ export default function AdminPanelPage() {
       {activeTab === 'departments' && isSuperAdmin && (
         <div className="grid gap-6 lg:grid-cols-3">
           <Card className="h-fit">
-            <CardHeader title="Add Department" subtitle="Define code, name, and theme color" />
+            <CardHeader accent title="Add Department" subtitle="Define code, name, and accent color" />
             <CardContent>
               <form onSubmit={handleCreateDept} className="space-y-4">
                 <Input
@@ -327,10 +328,7 @@ export default function AdminPanelPage() {
                 />
 
                 <div>
-                  <label
-                    htmlFor="dept-color"
-                    className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-200"
-                  >
+                  <label htmlFor="dept-color" className="mb-1.5 block text-sm font-medium text-primary">
                     Accent Color
                   </label>
                   <div className="flex items-center gap-3">
@@ -339,11 +337,9 @@ export default function AdminPanelPage() {
                       type="color"
                       value={newDept.accentColor}
                       onChange={(e) => setNewDept({ ...newDept, accentColor: e.target.value })}
-                      className="h-10 w-14 cursor-pointer rounded-lg border border-slate-300 bg-transparent dark:border-slate-700"
+                      className="h-10 w-14 cursor-pointer rounded-xl border border-subtle bg-transparent"
                     />
-                    <span className="font-mono text-xs text-slate-600 dark:text-slate-300">
-                      {newDept.accentColor}
-                    </span>
+                    <span className="font-mono text-xs text-secondary">{newDept.accentColor}</span>
                   </div>
                 </div>
 
@@ -363,14 +359,14 @@ export default function AdminPanelPage() {
                   <CardContent className="flex items-center justify-between gap-4 p-4">
                     <div className="flex items-center gap-3.5">
                       <span
-                        className="h-10 w-10 shrink-0 rounded-xl border border-black/10 shadow-sm"
+                        className="h-10 w-10 shrink-0 rounded-xl border border-white/15 shadow-sm"
                         style={{ backgroundColor: d.accentColor }}
                       />
                       <div>
-                        <p className="font-semibold text-slate-900 dark:text-white">
+                        <p className="font-semibold text-primary">
                           {d.code} — {d.name}
                         </p>
-                        <div className="mt-1 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                        <div className="mt-1 flex items-center gap-2 text-xs text-secondary">
                           <Badge variant={d.isActive ? 'success' : 'neutral'}>
                             {d.isActive ? 'Active' : 'Inactive'}
                           </Badge>

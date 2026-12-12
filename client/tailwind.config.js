@@ -6,12 +6,25 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Poppins', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
-        dept: 'var(--dept-accent, #2563EB)',
+        page: 'var(--bg-page)',
+        surface: 'var(--bg-surface)',
+        raised: 'var(--bg-raised)',
+        subtle: 'var(--border-subtle)',
+        primary: 'var(--text-primary)',
+        secondary: 'var(--text-secondary)',
+        cyanaccent: '#22D3EE',
+        dept: 'var(--dept-accent, #6366F1)',
+      },
+      borderRadius: {
+        xl: '0.75rem',
+        '2xl': '1rem',
       },
       boxShadow: {
-        soft: '0 2px 12px -2px rgba(15, 23, 42, 0.06), 0 1px 4px -1px rgba(15, 23, 42, 0.04)',
+        card: 'var(--shadow-card)',
+        glow: '0 8px 24px -6px rgba(99, 102, 241, 0.55)',
       },
     },
   },
